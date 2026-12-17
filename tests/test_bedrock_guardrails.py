@@ -168,6 +168,22 @@ class ApiFlowTests(unittest.TestCase):
         self.assertEqual(json.loads(out)["status"], "step_up_required")
 
 
+class ApprovalParsingTests(unittest.TestCase):
+    def test_public_api_enum_members(self):
+        import balkanid_api as api
+        self.assertEqual(api.approval_outcome("COMPLETED", "APPROVED"), "approved")
+        self.assertEqual(api.approval_outcome("COMPLETED", "DENIED"), "denied")
+        self.assertEqual(api.approval_outcome("COMPLETED", "CONSENT_DENIED"), "denied")
+        self.assertEqual(api.approval_outcome("PENDING", "PARTIALLY_APPROVED"), "approved")
+        self.assertIsNone(api.approval_outcome("PENDING", "PENDING"))
+        self.assertIsNone(api.approval_outcome("AWAITING_CONSENT", "AWAITING_CONSENT"))
+        self.assertIsNone(api.approval_outcome("PROCESSING", None))
+        self.assertIsNone(api.provisioning_outcome("PROVISIONING_PENDING"))
+        self.assertEqual(api.provisioning_outcome("PROVISIONING_PARTIALLY_FAILED"), "failed")
+        self.assertEqual(api.provisioning_outcome("PROVISIONING_FAILED"), "failed")
+        self.assertEqual(api.provisioning_outcome("PROVISIONED"), "provisioned")
+
+
 class ReaperTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())

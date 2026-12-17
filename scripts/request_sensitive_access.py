@@ -30,7 +30,6 @@ def build_input(agent: str, identity_id: str, integration_id: str, grant: str, m
         "duration": minutes * 60,
         "payload": {
             "entity": {
-                "provisioningOption": "app",
                 "integrationId": integration_id,
                 "entity": identity_id,
                 "scimPayload": {"grants": [{"type": "policy", "source_name": grant}], "revokes": []},
